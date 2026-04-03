@@ -23,6 +23,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   const settingsForm = document.getElementById("settings-form");
   const adminName = document.getElementById("admin-name");
   const adminLogout = document.getElementById("admin-logout");
+  const syncGenerate = document.getElementById("sync-generate");
+  const syncCopy = document.getElementById("sync-copy");
+  const syncOutputWrap = document.getElementById("sync-output-wrap");
+  const syncOutput = document.getElementById("sync-output");
 
   let editingProductId = null;
   let uploadedImageData = "";
@@ -446,6 +450,27 @@ document.addEventListener("DOMContentLoaded", async function () {
     window.JayBNUI.refreshChrome();
     syncAccess();
     window.JayBNUI.notify("Admin logged out.");
+  });
+  
+  syncGenerate.addEventListener("click", function () {
+    const products = window.JayBNStore.getProducts();
+    const code = JSON.stringify(products, null, 2);
+    // Add some nice formatting to make it look like a real JS array
+    const formatted = code
+      .replace(/\"([^(\")]+)\":/g, "$1:") // remove quotes from keys
+      .slice(1, -1); // remove outer brackets for pasting into existing array if needed, 
+      // but let's just make it the full array replace content.
+    
+    syncOutput.value = code;
+    syncOutputWrap.style.display = "block";
+    syncCopy.style.display = "inline-flex";
+    window.JayBNUI.notify("Sync code generated!");
+  });
+
+  syncCopy.addEventListener("click", function () {
+    syncOutput.select();
+    document.execCommand("copy");
+    window.JayBNUI.notify("Code copied to clipboard!");
   });
 
   syncAccess();

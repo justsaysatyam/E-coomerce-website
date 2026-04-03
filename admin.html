@@ -61,7 +61,8 @@
                 <a href="#sales-admin">Sales <span>04</span></a>
                 <a href="#queries-admin">Queries <span>05</span></a>
                 <a href="#customers-admin">Customers <span>06</span></a>
-                <a href="#settings-admin">Settings <span>07</span></a>
+                <a href="#sync-admin">Sync to Vercel <span>07</span></a>
+                <a href="#settings-admin">Settings <span>08</span></a>
               </nav>
               <button type="button" class="btn-ghost" id="admin-logout" style="margin-top:18px;">Logout</button>
             </aside>
@@ -259,6 +260,29 @@
                   </div>
                 </header>
                 <div class="customer-grid" id="customers-grid"></div>
+              </section>
+
+              <section id="sync-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Cloud synchronization</span>
+                    <h2 style="margin-top:14px;">Sync products and settings to Vercel</h2>
+                  </div>
+                </header>
+                <div class="settings-card">
+                  <h3>Make your changes live for everyone</h3>
+                  <p style="margin-top:10px;">Since this is a static website, products you add in this browser are only visible here. To show them to all users on Vercel, click the sync button below and copy the generated code into <strong>js/store.js</strong>.</p>
+                  
+                  <div class="hero-actions" style="margin-top:20px; justify-content:flex-start;">
+                    <button type="button" class="btn" id="sync-generate">Generate Sync Code</button>
+                    <button type="button" class="btn-ghost" id="sync-copy" style="display:none;">Copy Code to Clipboard</button>
+                  </div>
+
+                  <div id="sync-output-wrap" style="display:none; margin-top:20px;">
+                    <label for="sync-output">Copy this code and paste it into <strong>js/store.js</strong> (inside the DEFAULT_PRODUCTS array):</label>
+                    <textarea class="textarea" id="sync-output" readonly style="height:320px; font-family:monospace; font-size:12px; margin-top:10px;"></textarea>
+                  </div>
+                </div>
               </section>
 
               <section id="settings-admin" class="admin-section">
