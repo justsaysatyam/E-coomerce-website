@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Login | Jay BN Poultry Farm and Feeding Point</title>
+    <meta name="description" content="Farmer login, registration, order history, receipt downloads, profile details, and admin access for Jay BN Poultry Farm and Feeding Point.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=6">
+    <script src="js/store.js?v=5" defer></script>
+    <script src="js/common.js?v=5" defer></script>
+    <script src="js/login.js?v=5" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="shell">
+          <div class="page-hero" data-reveal>
+            <div class="page-hero-grid">
+              <div>
+                <span class="eyebrow">Farmer access</span>
+                <h1>Log in to manage orders, receipts, and your farm profile</h1>
+                <p class="lead">Farmers can sign in or register to place orders, track payment receipts, and view purchase history. Admin access is also available from this page for quick testing and management.</p>
+              </div>
+              <div class="hero-side-card">
+                <ul>
+                  <li><strong>Demo farmer:</strong> Phone `9000123456`, password `farmer123`</li>
+                  <li><strong>Demo admin:</strong> admin@jaybnpoultryfarm.in / Poultry@123</li>
+                  <li><strong>Note:</strong> This demo stores sessions locally inside the browser.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div class="auth-shell">
+            <aside class="auth-sidebar" data-reveal>
+              <div class="auth-card">
+                <span class="eyebrow">Farmer benefits</span>
+                <ul class="list-checks">
+                  <li>See order history any time.</li>
+                  <li>Download PDF payment receipts.</li>
+                  <li>Update profile and contact details.</li>
+                  <li>Use a faster checkout flow from the shop page.</li>
+                </ul>
+              </div>
+              <div class="auth-card">
+                <span class="eyebrow">Admin note</span>
+                <p style="margin-top:14px;">The admin panel manages products, stock, orders, receipts, sales records, customer data, and footer contact information from one dashboard.</p>
+              </div>
+            </aside>
+
+            <section class="auth-card" data-reveal>
+              <div class="tabs">
+                <button type="button" class="tab-btn is-active" data-tab-target="farmer-login">Farmer Login</button>
+                <button type="button" class="tab-btn" data-tab-target="farmer-register">Register</button>
+                <button type="button" class="tab-btn" data-tab-target="admin-login">Admin Login</button>
+              </div>
+
+              <div class="tab-panel is-active" id="farmer-login">
+                <form id="farmer-login-form" class="form-grid single">
+                  <div class="form-group">
+                    <label for="farmer-identifier">Phone or Email</label>
+                    <input class="field" id="farmer-identifier" name="identifier" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="farmer-password">Password</label>
+                    <input class="field" id="farmer-password" type="password" name="password" required>
+                  </div>
+                  <div class="form-group">
+                    <button type="submit" class="btn">Login as Farmer</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="tab-panel" id="farmer-register">
+                <form id="farmer-register-form" class="form-grid">
+                  <div class="form-group">
+                    <label for="register-name">Farmer Name</label>
+                    <input class="field" id="register-name" name="name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-phone">Phone</label>
+                    <input class="field" id="register-phone" name="phone" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input class="field" id="register-email" name="email" type="email">
+                  </div>
+                  <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input class="field" id="register-password" name="password" type="password" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="register-address">Address</label>
+                    <textarea class="textarea" id="register-address" name="address" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn-secondary">Create Farmer Account</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="tab-panel" id="admin-login">
+                <form id="admin-login-form" class="form-grid single">
+                  <div class="form-group">
+                    <label for="admin-identifier">Admin Email</label>
+                    <input class="field" id="admin-identifier" name="identifier" type="email" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input class="field" id="admin-password" name="password" type="password" required>
+                  </div>
+                  <div class="form-group">
+                    <button type="submit" class="btn">Open Admin Dashboard</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div id="farmer-dashboard" class="dashboard-stack"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

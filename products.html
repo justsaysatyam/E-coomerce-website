@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Jay BN Poultry Farm and Feeding Point</title>
+    <meta name="description" content="Browse poultry medicines, chicks feed, equipment, and health products. Search the catalog, add products to cart, and place a farmer order.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=6">
+    <script src="js/store.js?v=5" defer></script>
+    <script src="js/common.js?v=5" defer></script>
+    <script src="js/products.js?v=5" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="shell">
+          <div class="page-hero" data-reveal>
+            <div class="page-hero-grid">
+              <div>
+                <span class="eyebrow">Online poultry shop</span>
+                <h1>Search, compare, and order poultry products with a simple farmer-friendly flow</h1>
+                <p class="lead">Browse category-wise products, check stock, add to cart, and place an order from your farmer account. The admin dashboard uses the same order data for billing and sales tracking.</p>
+              </div>
+              <div class="mini-art" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="shop">
+        <div class="shell">
+          <div class="shop-banner" data-reveal>
+            <div class="shop-top">
+              <div>
+                <span class="eyebrow">Product search</span>
+                <h2 style="margin-top:16px;">Find the right product fast</h2>
+              </div>
+              <span class="pill" id="shop-count">8 products</span>
+            </div>
+            <div class="shop-controls">
+              <label>
+                <span class="sr-only">Search products</span>
+                <input id="product-search" class="search-box" type="search" placeholder="Search by product name, SKU, or category">
+              </label>
+              <a class="btn-ghost" href="login.html">Login before checkout</a>
+            </div>
+            <div class="filters" id="category-filters"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div class="products-grid" id="product-grid">
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/medicine.svg" alt="Broiler Shield Tonic">
+              </div>
+              <div class="product-body">
+                <span class="chip">Poultry Animal Medicines</span>
+                <h3>Broiler Shield Tonic</h3>
+                <p>Daily immunity and recovery support for broiler birds during seasonal stress.</p>
+                <div class="product-price">
+                  <strong>₹240</strong>
+                  <span class="stock-pill">42 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/medicine.svg" alt="Respicare Support Syrup">
+              </div>
+              <div class="product-body">
+                <span class="chip">Poultry Animal Medicines</span>
+                <h3>Respicare Support Syrup</h3>
+                <p>Helps farms maintain stronger respiratory performance in changing weather.</p>
+                <div class="product-price">
+                  <strong>₹310</strong>
+                  <span class="stock-pill">28 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/feed.svg" alt="Growth Plus Starter Feed 10kg">
+              </div>
+              <div class="product-body">
+                <span class="chip">Chicks Feed</span>
+                <h3>Growth Plus Starter Feed 10kg</h3>
+                <p>Balanced early-stage feed formulated for better appetite and faster uniform growth.</p>
+                <div class="product-price">
+                  <strong>₹920</strong>
+                  <span class="stock-pill">55 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/feed.svg" alt="Layer Mash Premium 10kg">
+              </div>
+              <div class="product-body">
+                <span class="chip">Chicks Feed</span>
+                <h3>Layer Mash Premium 10kg</h3>
+                <p>Clean and nutrient-rich mash feed for healthy laying birds and improved output.</p>
+                <div class="product-price">
+                  <strong>₹880</strong>
+                  <span class="stock-pill">33 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/equipment.svg" alt="Heavy Duty Feeder Tray">
+              </div>
+              <div class="product-body">
+                <span class="chip">Poultry Equipment</span>
+                <h3>Heavy Duty Feeder Tray</h3>
+                <p>Strong farm feeder tray designed for daily use with easy cleaning and refill access.</p>
+                <div class="product-price">
+                  <strong>₹290</strong>
+                  <span class="stock-pill">64 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/equipment.svg" alt="Automatic Water Drinker">
+              </div>
+              <div class="product-body">
+                <span class="chip">Poultry Equipment</span>
+                <h3>Automatic Water Drinker</h3>
+                <p>Leak-resistant watering equipment for cleaner feeding zones and less daily waste.</p>
+                <div class="product-price">
+                  <strong>₹420</strong>
+                  <span class="stock-pill low">18 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/health.svg" alt="Electrolyte Restore Pack">
+              </div>
+              <div class="product-body">
+                <span class="chip">Poultry Health Products</span>
+                <h3>Electrolyte Restore Pack</h3>
+                <p>Quick hydration and recovery blend for birds under heat and transport pressure.</p>
+                <div class="product-price">
+                  <strong>₹150</strong>
+                  <span class="stock-pill">88 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-image">
+                <img src="assets/images/products/health.svg" alt="Vitamin Boost Premix">
+              </div>
+              <div class="product-body">
+                <span class="chip">Poultry Health Products</span>
+                <h3>Vitamin Boost Premix</h3>
+                <p>Routine vitamin support mix to maintain bird strength, intake, and feather condition.</p>
+                <div class="product-price">
+                  <strong>₹260</strong>
+                  <span class="stock-pill">47 available</span>
+                </div>
+                <div class="product-actions">
+                  <button type="button" class="btn">Add To Cart</button>
+                  <button type="button" class="btn-ghost">Buy Now</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div id="product-empty" class="empty-state" style="display:none; margin-top:18px;">
+            <h3>No products found</h3>
+            <p>Try changing the category or search term.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="checkout-modal" id="checkout-modal">
+      <div class="checkout-card">
+        <div class="cart-head">
+          <div>
+            <h3>Checkout Order</h3>
+            <p>Review farmer details and place the order.</p>
+          </div>
+          <button type="button" class="mini-btn" id="checkout-close">Close</button>
+        </div>
+        <div id="checkout-auth-note" class="empty-state" style="display:none; margin-top:18px;"></div>
+        <form id="checkout-form" class="form-grid" style="margin-top:18px;">
+          <div class="form-group">
+            <label for="checkout-name">Customer Name</label>
+            <input class="field" id="checkout-name" name="customerName" required>
+          </div>
+          <div class="form-group">
+            <label for="checkout-phone">Customer Phone</label>
+            <input class="field" id="checkout-phone" name="customerPhone" required>
+          </div>
+          <div class="form-group full">
+            <label for="checkout-address">Address</label>
+            <textarea class="textarea" id="checkout-address" name="address" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="checkout-method">Payment Method</label>
+            <select class="select" id="checkout-method" name="paymentMethod">
+              <option>Cash on Delivery</option>
+              <option>UPI</option>
+              <option>Bank Transfer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="checkout-notes">Notes</label>
+            <input class="field" id="checkout-notes" name="notes" placeholder="Optional delivery or order note">
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn">Place Order</button>
+          </div>
+        </form>
+        <div id="checkout-success" class="empty-state" style="display:none; margin-top:18px;"></div>
+      </div>
+    </dialog>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

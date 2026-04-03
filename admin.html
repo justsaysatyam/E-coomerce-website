@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Jay BN Poultry Farm and Feeding Point</title>
+    <meta name="description" content="Admin dashboard for product management, orders, sales records, receipt generation, customer history, and contact details.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=6">
+    <script src="js/store.js?v=5" defer></script>
+    <script src="js/common.js?v=5" defer></script>
+    <script src="js/admin.js?v=5" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main class="page-main">
+      <section class="section">
+        <div class="shell">
+          <div class="page-hero" data-reveal>
+            <div class="page-hero-grid">
+              <div>
+                <span class="eyebrow">Admin dashboard</span>
+                <h1>Manage the whole poultry service platform from one workspace</h1>
+                <p class="lead">Control products, stock, orders, sales data, receipts, customer history, and the public contact information that appears across the website.</p>
+              </div>
+              <div class="hero-side-card">
+                <ul>
+                  <li><strong>Products:</strong> Add, edit, delete, upload images, price, and stock.</li>
+                  <li><strong>Orders:</strong> Track purchase flow and change order status.</li>
+                  <li><strong>Sales:</strong> Add manual sales, export data, and filter by date.</li>
+                  <li><strong>Settings:</strong> Update email, contacts, and footer details.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div id="admin-gate" class="empty-state" data-reveal>
+            <h3>Admin login required</h3>
+            <p style="margin-top:8px;">Use the admin login page to open the dashboard. Demo admin: admin@jaybnpoultryfarm.in / Poultry@123</p>
+            <div class="hero-actions" style="justify-content:center; margin-top:18px;">
+              <a class="btn" href="login.html?mode=admin">Go to admin login</a>
+            </div>
+          </div>
+
+          <div id="admin-app" class="admin-shell" style="display:none;">
+            <aside class="admin-sidebar">
+              <span class="eyebrow" style="background:rgba(255,255,255,0.14); color:#f5f0e5;">Admin controls</span>
+              <h2 style="margin-top:16px; color:#f6f3eb;">Dashboard</h2>
+              <p id="admin-name" style="margin-top:10px;">Managing live store data</p>
+              <nav class="admin-nav">
+                <a href="#overview">Overview <span>01</span></a>
+                <a href="#products-admin">Products <span>02</span></a>
+                <a href="#orders-admin">Orders <span>03</span></a>
+                <a href="#sales-admin">Sales <span>04</span></a>
+                <a href="#queries-admin">Queries <span>05</span></a>
+                <a href="#customers-admin">Customers <span>06</span></a>
+                <a href="#settings-admin">Settings <span>07</span></a>
+              </nav>
+              <button type="button" class="btn-ghost" id="admin-logout" style="margin-top:18px;">Logout</button>
+            </aside>
+
+            <div class="admin-content">
+              <section id="overview" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Overview</span>
+                    <h2 style="margin-top:14px;">Business snapshot</h2>
+                  </div>
+                </header>
+                <div class="overview-grid" id="overview-grid"></div>
+              </section>
+
+              <section id="products-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Product management</span>
+                    <h2 style="margin-top:14px;">Add, edit, and maintain stock</h2>
+                  </div>
+                </header>
+                <div class="two-col">
+                  <form id="product-form" class="settings-card">
+                    <h3 id="product-form-title">Add Product</h3>
+                    <div class="form-grid" style="margin-top:16px;">
+                      <div class="form-group">
+                        <label for="product-name">Product name</label>
+                        <input class="field" id="product-name" name="name" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="product-sku">SKU</label>
+                        <input class="field" id="product-sku" name="sku">
+                      </div>
+                      <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select class="select" id="product-category" name="category" required></select>
+                      </div>
+                      <div class="form-group">
+                        <label for="product-price">Price</label>
+                        <input class="field" id="product-price" name="price" type="number" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="product-stock">Stock</label>
+                        <input class="field" id="product-stock" name="stock" type="number" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="product-image">Upload image</label>
+                        <input class="field" id="product-image" name="image" type="file" accept="image/*">
+                      </div>
+                      <div class="form-group full">
+                        <label for="product-description">Description</label>
+                        <textarea class="textarea" id="product-description" name="description" required></textarea>
+                      </div>
+                      <div class="form-group full">
+                        <div id="product-image-preview" class="empty-state">No custom image selected</div>
+                      </div>
+                      <div class="form-group full">
+                        <div class="stack-actions">
+                          <button type="submit" class="btn">Save Product</button>
+                          <button type="button" class="btn-ghost" id="product-form-reset">Reset</button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Category</th>
+                          <th>Price</th>
+                          <th>Stock</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="product-table-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <section id="orders-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Order management</span>
+                    <h2 style="margin-top:14px;">View orders and update status</h2>
+                  </div>
+                </header>
+                <div id="orders-admin-list" class="order-list"></div>
+              </section>
+
+              <section id="sales-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Sales record system</span>
+                    <h2 style="margin-top:14px;">Track totals, filter by date, and export data</h2>
+                  </div>
+                </header>
+                <div class="two-col">
+                  <div class="settings-card">
+                    <form id="sales-filter-form" class="form-grid">
+                      <div class="form-group">
+                        <label for="sales-from">From</label>
+                        <input class="field" id="sales-from" name="from" type="date">
+                      </div>
+                      <div class="form-group">
+                        <label for="sales-to">To</label>
+                        <input class="field" id="sales-to" name="to" type="date">
+                      </div>
+                      <div class="form-group full">
+                        <div class="stack-actions">
+                          <button type="submit" class="btn-secondary">Apply Filter</button>
+                          <button type="button" class="btn-ghost" id="sales-reset-filter">Reset</button>
+                          <button type="button" class="btn-ghost" id="sales-export">Export CSV</button>
+                        </div>
+                      </div>
+                    </form>
+                    <div class="dashboard-metrics" id="sales-metrics" style="margin-top:18px;"></div>
+                  </div>
+
+                  <form id="manual-sale-form" class="settings-card">
+                    <h3>Add manual sales record</h3>
+                    <div class="form-grid" style="margin-top:16px;">
+                      <div class="form-group">
+                        <label for="sale-customer-name">Customer name</label>
+                        <input class="field" id="sale-customer-name" name="customerName" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="sale-customer-phone">Phone</label>
+                        <input class="field" id="sale-customer-phone" name="customerPhone" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="sale-product-name">Product name</label>
+                        <input class="field" id="sale-product-name" name="productName" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="sale-quantity">Quantity</label>
+                        <input class="field" id="sale-quantity" name="quantity" type="number" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="sale-total-amount">Total amount</label>
+                        <input class="field" id="sale-total-amount" name="totalAmount" type="number" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="sale-payment-status">Payment status</label>
+                        <select class="select" id="sale-payment-status" name="paymentStatus">
+                          <option>Paid</option>
+                          <option>Pending</option>
+                        </select>
+                      </div>
+                      <div class="form-group full">
+                        <label for="sale-date">Date</label>
+                        <input class="field" id="sale-date" name="date" type="date">
+                      </div>
+                      <div class="form-group full">
+                        <button type="submit" class="btn">Add Sales Record</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="table-wrap" style="margin-top:18px;">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sales-table-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section id="queries-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Query inbox</span>
+                    <h2 style="margin-top:14px;">Received home page queries</h2>
+                  </div>
+                </header>
+                <div id="queries-admin-list" class="order-list"></div>
+              </section>
+
+              <section id="customers-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Customer management</span>
+                    <h2 style="margin-top:14px;">Review customer details and purchase history</h2>
+                  </div>
+                </header>
+                <div class="customer-grid" id="customers-grid"></div>
+              </section>
+
+              <section id="settings-admin" class="admin-section">
+                <header>
+                  <div>
+                    <span class="eyebrow">Contact and email management</span>
+                    <h2 style="margin-top:14px;">Update footer and company details</h2>
+                  </div>
+                </header>
+                <form id="settings-form" class="settings-grid">
+                  <div class="form-group">
+                    <label for="settings-company-name">Company name</label>
+                    <input class="field" id="settings-company-name" name="companyName" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-email">Email</label>
+                    <input class="field" id="settings-email" name="email" type="email" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-tagline">Hindi tagline</label>
+                    <input class="field" id="settings-tagline" name="tagline" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-tagline-english">English tagline</label>
+                    <input class="field" id="settings-tagline-english" name="taglineEnglish" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="settings-address">Address</label>
+                    <input class="field" id="settings-address" name="address" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="settings-landmark">Landmark</label>
+                    <input class="field" id="settings-landmark" name="landmark" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-contact-1-name">Primary contact name</label>
+                    <input class="field" id="settings-contact-1-name" name="contact1Name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-contact-1-phone">Primary contact phone</label>
+                    <input class="field" id="settings-contact-1-phone" name="contact1Phone" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-contact-2-name">Secondary contact name</label>
+                    <input class="field" id="settings-contact-2-name" name="contact2Name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-contact-2-phone">Secondary contact phone</label>
+                    <input class="field" id="settings-contact-2-phone" name="contact2Phone" required>
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn-secondary">Save Website Settings</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>
